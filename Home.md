@@ -10,7 +10,7 @@ Please consider helping improve this document.
 applications without desktop environments / session managers.
 However it's possible to substitute the window managers of certain desktop
 environments (e.g. LXDE) with EXWM, or even with recent Gnome (e.g. [exwm-gnome-flashback](https://github.com/WJCFerguson/exwm-gnome-flashback)).
-Most contents in this document still apply there, but have a look at the section on [logging out with LXDE.](https://github.com/ch11ng/exwm/wiki#logging-out-with-lxde)
+Most contents in this document still apply there, but have a look at the section on [logging out with LXDE.](https://github.com/emacs-exwm/exwm/wiki#logging-out-with-lxde)
 
 **Note**: As of 0.17 EXWM provides a Customize interface and most configuration
 options discussed here are also available there.
@@ -45,7 +45,7 @@ To install EXWM and all its dependencies, simply invoke
 
 ### Install from source
 <!-- ...................................................................... -->
-You should first checkout the code of [XELB](https://github.com/ch11ng/xelb)
+You should first checkout the code of [XELB](https://github.com/emacs-exwm/xelb)
 and EXWM, then add their source directories to `load-path` like:
 
 ```
@@ -62,7 +62,7 @@ For those impatient: you might start trying EXWM with the following minimal
 steps.
 You should revisit this document later to tweak EXWM if you decide to use it.
 Also, there is an
-[example configuration](https://github.com/ch11ng/exwm/wiki/Configuration-Example)
+[example configuration](https://github.com/emacs-exwm/exwm/wiki/Configuration-Example)
 that you might find it useful as a starting point.
 
 1. Add following lines to your `.emacs`:
@@ -665,7 +665,7 @@ One can run EXWM on top of a fully fledged desktop environment (e.g. XFCE4).  In
 #### How to report a bug?
 <!-- ...................................................................... -->
 1. Make sure you are using the most updated code (including XELB).
-2. Check the [issues tracker](https://github.com/ch11ng/exwm/issues) to see
+2. Check the [issues tracker](https://github.com/emacs-exwm/exwm/issues) to see
    whether this has been reported/fixed.
 3. Insert the following snippet into your `.emacs` (comment out the second line
    if this bug makes Emacs frozen, then use <kbd>C-g</kbd> to quit):

@@ -5,9 +5,9 @@ EXWM is part of GNU ELPA, while development takes place on GitHub.
 ## EXWM on Github
 
 URLs:
-  - https://github.com/ch11ng/xelb
-  - https://github.com/ch11ng/exwm
-  - https://github.com/ch11ng/exwm.wiki
+  - https://github.com/emacs-exwm/xelb
+  - https://github.com/emacs-exwm/exwm
+  - https://github.com/emacs-exwm/exwm.wiki
 
 ## EXWM on GNU ELPA
 
@@ -80,9 +80,9 @@ Contributions usually come in the form of Pull Requests in GitHub.
  1. Review
  2. Test
  3. Check style (indentation, doc, etc.)
- 4. [Check copyright assignment](https://github.com/ch11ng/exwm/wiki/Maintenance#check-copyright-assignment) or trivial tiny change
+ 4. [Check copyright assignment](https://github.com/emacs-exwm/exwm/wiki/Maintenance#check-copyright-assignment) or trivial tiny change
     * If it is a trivial change append `Copyright-paperwork-exempt: yes` to the commit message
- 5. [Check commit messages](https://github.com/ch11ng/exwm/wiki/Maintenance#commit-messages)
+ 5. [Check commit messages](https://github.com/emacs-exwm/exwm/wiki/Maintenance#commit-messages)
 
 Merge with:
 
@@ -101,11 +101,11 @@ Use the following commit message when merging Pull Requests (no reason other tha
  1. Create a commit increasing the value of the `Version:` field in `exwm.el`.
     The commit message should be `Bump version to 0.XY`.
  2. Tag the commit with the version number: `git tag 0.XY`
- 3. Push to both GNU ELPA and ch11ng.github.org.  The tag should only be pushed
+ 3. Push to both GNU ELPA and emacs-exwm.github.org.  The tag should only be pushed
     to the latter.
     ```sh
     git push --dry-run elpa.gnu.org 0.XY:externals/exwm
-    git push --dry-run ch11ng.github.com 0.XY:master 0.XY
+    git push --dry-run emacs-exwm.github.com 0.XY:master 0.XY
     ```
     Drop `--dry-run` after review.
  4. Edit the `Changelog` header in the wiki home-page:
@@ -128,7 +128,7 @@ Use the following commit message when merging Pull Requests (no reason other tha
     ```
 
  5. Create a GitHub Release
-    - Go to https://github.com/ch11ng/exwm/releases
+    - Go to https://github.com/emacs-exwm/exwm/releases
     - Choose tag: `0.XY`
     - Release title:
       > 0.XY
@@ -211,8 +211,8 @@ Write your name and e-mail in the `Maintainer` field of `exwm.el`.
 git init exwm; # create empty checkout
 cd exwm;
 git remote add elpa.gnu.org SAVANNAHUSERNAME@git.savannah.gnu.org:/srv/git/emacs/elpa.git -t externals/exwm; # add elpa remote
-git remote add ch11ng.github.com git@github.com:ch11ng/exwm.git; # add github remote
-git config --add remote.ch11ng.github.com.fetch '+refs/pull/*/head:refs/remotes/ch11ng.github.com/pull/*'; # fetch pull requests
+git remote add emacs-exwm.github.com git@github.com:emacs-exwm/exwm.git; # add github remote
+git config --add remote.emacs-exwm.github.com.fetch '+refs/pull/*/head:refs/remotes/emacs-exwm.github.com/pull/*'; # fetch pull requests
 git fetch --all
 git checkout externals/exwm
 ```
@@ -220,7 +220,7 @@ git checkout externals/exwm
 ### EXWM's Wiki
 
 ```
-git clone git@github.com:ch11ng/exwm.wiki.git
+git clone git@github.com:emacs-exwm/exwm.wiki.git
 ```
 
 ### XELB:
@@ -229,8 +229,8 @@ git clone git@github.com:ch11ng/exwm.wiki.git
 git init xelb; # create empty checkout
 cd xelb;
 git remote add elpa.gnu.org SAVANNAHUSERNAME@git.savannah.gnu.org:/srv/git/emacs/elpa.git -t externals/xelb; # add elpa remote
-git remote add ch11ng.github.com git@github.com:ch11ng/xelb.git; # add github remote
-git config --add remote.ch11ng.github.com.fetch '+refs/pull/*/head:refs/remotes/ch11ng.github.com/pull/*'; # fetch pull requests
+git remote add emacs-exwm.github.com git@github.com:emacs-exwm/xelb.git; # add github remote
+git config --add remote.emacs-exwm.github.com.fetch '+refs/pull/*/head:refs/remotes/emacs-exwm.github.com/pull/*'; # fetch pull requests
 git fetch --all
 git checkout externals/xelb
 ```
