@@ -53,9 +53,6 @@ and EXWM, then add their source directories to `load-path` like:
 (add-to-list 'load-path "/path/to/exwm/")
 ```
 
-**Note**: Emacs 24 users should install the `cl-generic` package from GNU ELPA
-as well.
-
 ## Bootstrap
 <!-- ...................................................................... -->
 For those impatient: you might start trying EXWM with the following minimal
