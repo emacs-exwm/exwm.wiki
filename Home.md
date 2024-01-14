@@ -45,7 +45,7 @@ To install a stable EXWM release and all its dependencies, simply invoke
 ### Install from GNU ELPA-devel
 <!-- ...................................................................... -->
 If you want to follow development and install the newest nightly builds of packages,
-configure GNU and NonGNU ELPA-devel as your package archives. Use 
+configure GNU and NonGNU ELPA-devel as your package archives. Use
 `package-pinned-packages` if you want to pin packages to specific archives.
 
 ```
@@ -323,7 +323,6 @@ https://parrotsec-cn.org/t/exwm/2748
 Generally, the following will work:
 
 ```
-#+BEGIN_SRC emacs-lisp
   (require 'exwm)
 
   ;; simple system tray
@@ -337,10 +336,9 @@ Generally, the following will work:
   (require 'exwm-xim)
   (exwm-xim-enable)
   (push ?\C-\\ exwm-input-prefix-keys)   ;; use Ctrl + \ to switch input method
-#+END_SRC
 ```
 
-If you have problem, please refer to the issue 
+If you have problem, please refer to the issue
 https://github.com/ch11ng/exwm/issues/846
 
 ## GPG pinentry
@@ -353,7 +351,6 @@ use the emacs internal pinentry. The following works for me.
 
 1. emacs config
 ```
-#+BEGIN_SRC emacs-lisp
     ;; let's get encryption established
     (setenv "GPG_AGENT_INFO" nil)  ;; use emacs pinentry
     (setq auth-source-debug t)
@@ -367,7 +364,6 @@ use the emacs internal pinentry. The following works for me.
 
     (require 'org-crypt)
     (org-crypt-use-before-save-magic)
-#+END_SRC
 ```
 
 2. ~/.gnupg/gpg-agent.conf
@@ -381,7 +377,6 @@ allow-loopback-pinentry
 ```
 #+BEGIN_SRC shell
 gpgconf --reload gpg-agent
-#+END_SRC
 ```
 
 Let us know if you have further problem.
@@ -389,13 +384,11 @@ Let us know if you have further problem.
 There is also a pinentry-tty tutorial on emacs, which depends on pinentry.el.
 1. emacs config
 ```
-#+BEGIN_SRC emacs-lisp
-;You can use your favorite package manager to install pinentry, and then start pinentry when you start emacs. 
+;You can use your favorite package manager to install pinentry, and then start pinentry when you start emacs.
 (use-package pinentry
   :ensure t
   :config
   (pinentry-start) )
-#+END_SRC
 ```
 2. ~/.gnupg/gpg-agent.conf
 ```
@@ -417,7 +410,6 @@ export GPG_TTY=$(tty)
 ```
 #+BEGIN_SRC shell
 gpgconf --reload gpg-agent
-#+END_SRC
 ```
 
 
@@ -808,7 +800,7 @@ builtins `display-time` and `display-battery-mode` or the
 
 #### How to set the default *input mode* to `char-mode`?
 
-You can simply do 
+You can simply do
 
 ```elisp
 (setq exwm-manage-configurations '((t char-mode t))).
@@ -878,7 +870,7 @@ to your `.emacs`.
 #### An issue with `ediff`
 <!-- ...................................................................... -->
 
-`ediff` on graphical displays creates new frames.  EXWM opens any new frame in workspace of it's own.  As a result, you will see that the window displaying your source files are on one workspace and the `*"*Ediff Control Panel"*` is on a new workspace.  You will also notice that the `*Ediff Control Panel*` is not filled. 
+`ediff` on graphical displays creates new frames.  EXWM opens any new frame in workspace of it's own.  As a result, you will see that the window displaying your source files are on one workspace and the `*"*Ediff Control Panel"*` is on a new workspace.  You will also notice that the `*Ediff Control Panel*` is not filled.
 
 You can workaround this issue by two means
 
@@ -888,12 +880,12 @@ You can workaround this issue by two means
 (setq ediff-window-setup-function 'ediff-setup-windows-plain)
 ```
 
-2. Modify 
+2. Modify
 
 ```elisp
 (with-eval-after-load 'ediff-wind
   (setq ediff-control-frame-parameters
-	(cons '(unsplittable . t) ediff-control-frame-parameters)))
+    (cons '(unsplittable . t) ediff-control-frame-parameters)))
 ```
 
 Use option (2) if you prefer your  `*Ediff Control Panel*` as a floating frame, rather than as an Emacs window.
@@ -953,7 +945,7 @@ It has been reported that remapping keys with `xcape` does not work correctly wh
 
 #### Issues with Xmodmap
 <!-- ...................................................................... -->
-It's found that there will be a long delay in response if Xmodmap is used in changing keyboard mapping. Because Xmodmap is inefficient in handling a file with too many lines. It's built around Xlib and would make an individual call to XChangeKeyboardMapping (which is synchronous) for each effective line beginning with keycode. This may not be noticeable for the C implementation but really a challenge for XELB. 
+It's found that there will be a long delay in response if Xmodmap is used in changing keyboard mapping. Because Xmodmap is inefficient in handling a file with too many lines. It's built around Xlib and would make an individual call to XChangeKeyboardMapping (which is synchronous) for each effective line beginning with keycode. This may not be noticeable for the C implementation but really a challenge for XELB.
 
 In addition, Xmodmap and xcape mentioned above won't work in the console and neither in a virtual machine guest (vmware).
 Two better alternatives (works everywhere, no need to specify hardware ids) will be
@@ -985,31 +977,31 @@ Screen 0: minimum 8 x 8, current 5120 x 1440, maximum 32767 x 32767
 DP-0.8 connected primary 2560x1440+0+0 (normal left inverted right x axis y axis) 553mm x 311mm
 ^^^^^^ Identifier                 ^^^^ Offset
    2560x1440     59.95*+
-   2048x1080     60.00    24.00  
-   1920x1080     60.00    59.94    50.00  
-   1600x1200     60.00  
-   1280x1024     75.02    60.02  
-   1280x720      60.00    59.94    50.00  
-   1152x864      75.00  
-   1024x768      75.03    60.00  
-   800x600       75.00    60.32  
-   720x576       50.00  
-   720x480       59.94  
-   640x480       75.00    59.94    59.93  
+   2048x1080     60.00    24.00
+   1920x1080     60.00    59.94    50.00
+   1600x1200     60.00
+   1280x1024     75.02    60.02
+   1280x720      60.00    59.94    50.00
+   1152x864      75.00
+   1024x768      75.03    60.00
+   800x600       75.00    60.32
+   720x576       50.00
+   720x480       59.94
+   640x480       75.00    59.94    59.93
 DP-0.1.8 connected 2560x1440+2560+0 (normal left inverted right x axis y axis) 553mm x 311mm
 ^^^^^^^^ Identifier         ^^^^^^^ Offset
    2560x1440     59.95*+
-   2048x1080     60.00    24.00  
-   1920x1080     60.00    59.94    50.00  
-   1600x1200     60.00  
-   1280x1024     75.02    60.02  
-   1280x720      60.00    59.94    50.00  
-   1152x864      75.00  
-   1024x768      75.03    60.00  
-   800x600       75.00    60.32  
-   720x576       50.00  
-   720x480       59.94  
-   640x480       75.00    59.94    59.93  
+   2048x1080     60.00    24.00
+   1920x1080     60.00    59.94    50.00
+   1600x1200     60.00
+   1280x1024     75.02    60.02
+   1280x720      60.00    59.94    50.00
+   1152x864      75.00
+   1024x768      75.03    60.00
+   800x600       75.00    60.32
+   720x576       50.00
+   720x480       59.94
+   640x480       75.00    59.94    59.93
 DVI-D-0 disconnected (normal left inverted right x axis y axis)
 HDMI-0 disconnected (normal left inverted right x axis y axis)
 DP-0 disconnected (normal left inverted right x axis y axis)
@@ -1052,7 +1044,7 @@ Section "Device"
         VendorName "NVIDIA Corporation"
         Option "NoLogo" "True"
         Option "TripleBuffer" "True"
-        Option "MetaModes" "DP-0.8: nvidia-auto-select +0+0 { ForceFullCompositionPipeline = On }, DP-0.1.8: 
+        Option "MetaModes" "DP-0.8: nvidia-auto-select +0+0 { ForceFullCompositionPipeline = On }, DP-0.1.8:
         nvidia-auto-select +2560+0 { ForceFullCompositionPipeline = On }"
 EndSection
 ```
