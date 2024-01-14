@@ -54,10 +54,12 @@ configure GNU and NonGNU ELPA-devel as your package archives. Use
                          ("nongnu-devel" . "https://elpa.nongnu.org/nongnu-devel/")))
 ```
 
+After configuring the package archives, invoke `M-x package-install RET exwm RET` as usual.
+
 ### Install from source
 <!-- ...................................................................... -->
 Installing manually from source is not recommended. If you want to use a development
-version, use GNU ELPA-devel or install via package-vc.
+version, use GNU ELPA-devel or install via `package-vc`.
 
 In order to install from source, first checkout the code of [XELB](https://github.com/emacs-exwm/xelb)
 and EXWM, then add their source directories to `load-path` like:
