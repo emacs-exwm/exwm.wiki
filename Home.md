@@ -40,12 +40,26 @@ But if there have to be some, here they are (should be easily satisfied):
 
 ### Install from GNU ELPA
 <!-- ...................................................................... -->
-To install EXWM and all its dependencies, simply invoke
+To install a stable EXWM release and all its dependencies, simply invoke
 `M-x package-install RET exwm RET`.
+
+### Install from GNU ELPA-devel
+<!-- ...................................................................... -->
+If you want to follow development and install the newest nightly builds of packages,
+configure GNU and NonGNU ELPA-devel as your package archives. Use 
+`package-pinned-packages` if you want to pin packages to specific archives.
+
+```
+(setq package-archives '(("gnu-devel" . "https://elpa.gnu.org/devel/")
+                         ("nongnu-devel" . "https://elpa.nongnu.org/nongnu-devel/")))
+```
 
 ### Install from source
 <!-- ...................................................................... -->
-You should first checkout the code of [XELB](https://github.com/emacs-exwm/xelb)
+Installing manually from source is not recommended. If you want to use a development
+version, use GNU ELPA-devel or install via package-vc.
+
+In order to install from source, first checkout the code of [XELB](https://github.com/emacs-exwm/xelb)
 and EXWM, then add their source directories to `load-path` like:
 
 ```
