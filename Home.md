@@ -368,14 +368,11 @@ use the emacs internal pinentry. The following works for me.
 
 2. ~/.gnupg/gpg-agent.conf
 ```
-#+BEGIN_EXAMPLE
 allow-emacs-pinentry
 allow-loopback-pinentry
-#+END_EXAMPLE
 ```
 3. restart gpg
 ```
-#+BEGIN_SRC shell
 gpgconf --reload gpg-agent
 ```
 
@@ -392,23 +389,18 @@ There is also a pinentry-tty tutorial on emacs, which depends on pinentry.el.
 ```
 2. ~/.gnupg/gpg-agent.conf
 ```
-#+BEGIN_EXAMPLE
 enable-ssh-support
 allow-emacs-pinentry
 pinentry-program /usr/bin/pinentry-tty
-#+END_EXAMPLE
 ```
 
 3. ~/.xprofile
 ```
-#+BEGIN_EXAMPLE
 export GPG_TTY=$(tty)
-#+END_EXAMPLE
 ```
 
 4. restart gpg
 ```
-#+BEGIN_SRC shell
 gpgconf --reload gpg-agent
 ```
 
