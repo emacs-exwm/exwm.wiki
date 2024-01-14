@@ -3,6 +3,8 @@
 This guide serves as an introduction for new users to EXWM as well as a
 reference for advanced users.
 It mainly discusses major conceptions, usage and configurations of EXWM.
+Note that EXWM provides a Customize interface and most configuration
+options discussed here are also available there.
 It will be updated accordingly as EXWM evolves.
 Please consider helping improve this document.
 
@@ -12,14 +14,11 @@ However it's possible to substitute the window managers of certain desktop
 environments (e.g. LXDE) with EXWM, or even with recent Gnome (e.g. [exwm-gnome-flashback](https://github.com/WJCFerguson/exwm-gnome-flashback)).
 Most contents in this document still apply there, but have a look at the section on [logging out with LXDE.](https://github.com/emacs-exwm/exwm/wiki#logging-out-with-lxde)
 
-**Note**: As of 0.17 EXWM provides a Customize interface and most configuration
-options discussed here are also available there.
-
 ## Prerequisites
 <!-- ...................................................................... -->
 There's no specific prerequisite indeed.
 But if there have to be some, here they are (should be easily satisfied):
-* GNU Emacs with a version higher than 24.4, preferably 25 or higher versions.
+* GNU Emacs with a version 27.1 or higher.
   Also 64-bit build or 32-bit build with `--with-wide-int` set is preferred.
   You should probably hide menu-bar, tool-bar, scroll-bar etc to make more room
   for X windows.
