@@ -1,53 +1,52 @@
-* Complementary Packages/Applications
 The list of packages that makes Emacs an operating system.
-** Terminal Emulation
-*** VTerm (libvterm)
+* Terminal Emulation
+** VTerm (libvterm)
 [[https://github.com/akermu/emacs-libvterm/]]
 
-*** Eat
+** Eat
 [[https://codeberg.org/akib/emacs-eat/]]
 
-*** eshell
+** eshell
 Built in, see more here: [[https://www.emacswiki.org/emacs/Eshell]]
 
-*** ansi-term / term
+** ansi-term / term
 Built in, see more here: [[https://www.emacswiki.org/emacs/AnsiTerm]]
 
 
-** Status Bars
-*** Polybar
+* Status Bars
+** Polybar
 [[https://github.com/polybar/polybar]]
 [[https://github.com/polybar/polybar/blob/master/doc/_static/default.png]]
-**** Issues/Fixes
-***** Childframe misalignment
+*** Issues/Fixes
+**** Childframe misalignment
 [[https://github.com/emacs-exwm/exwm/issues/31]]
 
-*** Other bars
+** Other bars
 Note that not all bars are tested for compatibility.
 [[https://github.com/kimond/awesome-statusbars]]
 
 
-** Input method
+* Input method
 [[https://github.com/tumashu/pyim]]
 
-** Office
+* Office
 [[https://github.com/kjambunathan/org-mode-ox-odt]]
 
 
-** GUI framework
+* GUI framework
 [[https://github.com/manateelazycat/emacs-application-framework]]
 
 
-** Tray
+* Tray
 [[https://github.com/kiennq/emacs-mini-modeline]]
 
 
-** Key remapper
+* Key remapper
 [[https://github.com/mooz/xkeysnail]]
 [[https://github.com/kozikow/keyremaplinux]]
 [[https://github.com/snyball/Hawck]]
 [[https://github.com/david-janssen/kmonad]]
 
 
-** Camera/Webcam
+* Camera/Webcam
 [[https://codeberg.org/akib/emacs-camera]]
