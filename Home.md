@@ -1185,6 +1185,31 @@ functions for browsing and switching to EXWM buffers.
 <!-- ...................................................................... -->
 This is a brief record of major changes made to each release.
 
+
+#### 0.29
+<!-- ...................................................................... -->
+
+What's new:
+
+* Depend on xelb 0.19
+* Set the EXWM buffer's default directory to match the process's CWD (#14)
+* Implement the XSETTINGS protocol
+* New customization group exwm-debug
+* Remove obsolete functions and variables
+* Remove obsolete exwm-cm
+* Drop compatibility code for old Emacs versions. Depend on Emacs 27.1.
+* Additional maintainers: Steven Allen, Daniel Mendler
+
+Major fixes:
+
+* Correctly activate windows even if they're not in the iconic state (#32)
+* Add message-box and message-or-box to exwm-blocking-subrs (fix #874)
+* Passthrough input when explicitly reading events and keys
+* Correctly stop the subordinate Emacs daemon
+* Simplify and improve focus handling (#10)
+
+Thank you as well to every one participating bug tracker, both reporting issues and, specially, helping others.
+
 #### 0.28
 <!-- ...................................................................... -->
 
