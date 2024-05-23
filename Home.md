@@ -1208,7 +1208,7 @@ Major fixes:
 * Correctly stop the subordinate Emacs daemon
 * Simplify and improve focus handling (#10)
 
-Thank you as well to every one participating bug tracker, both reporting issues and, specially, helping others.
+Thanks to everyone participating bug tracker, both reporting issues and, specially, helping others.
 
 #### 0.28
 <!-- ...................................................................... -->
