@@ -1186,7 +1186,7 @@ functions for browsing and switching to EXWM buffers.
 This is a brief record of major changes made to each release.
 
 
-#### 0.29
+#### 0.30
 <!-- ...................................................................... -->
 
 What's new:
