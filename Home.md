@@ -326,15 +326,13 @@ Generally, the following will work:
   (require 'exwm)
 
   ;; simple system tray
-  (require 'exwm-systemtray)
-  (exwm-systemtray-enable)
+  (exwm-systemtray-mode 1)
 
   (require 'exwm-config)
   (exwm-config-example)
 
   ;; using xim input
-  (require 'exwm-xim)
-  (exwm-xim-enable)
+  (exwm-xim-mode 1)
   (push ?\C-\\ exwm-input-prefix-keys)   ;; use Ctrl + \ to switch input method
 ```
 
@@ -533,13 +531,12 @@ The RandR support is optional and disabled by default.
 To enable it, add the following code to your `.emacs`:
 
 ```elisp
-(require 'exwm-randr)
 (setq exwm-randr-workspace-output-plist '(0 "VGA1"))
 (add-hook 'exwm-randr-screen-change-hook
           (lambda ()
             (start-process-shell-command
              "xrandr" nil "xrandr --output VGA1 --left-of LVDS1 --auto")))
-(exwm-randr-enable)
+(exwm-randr-mode 1)
 ```
 
 The second line actually configures the multiple screens support.
@@ -589,8 +586,7 @@ EXWM provides a simple system tray.
 It's disabled by default and can be enabled with the following lines:
 
 ```elisp
-(require 'exwm-systemtray)
-(exwm-systemtray-enable)
+(exwm-systemtray-mode 1)
 ```
 
 **Note**: The system tray is displayed on active workspace only.
