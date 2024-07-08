@@ -1188,13 +1188,13 @@ This is a brief record of major changes made to each release.
 What's new:
 
 * Introduce global minor modes as replacement for enable functions.
-  + exwm-debug-mode
-  + exwm-randr-mode
-  + exwm-systemtray-mode
-  + exwm-xim-mode
-  + exwm-xsettings-mode
+  * exwm-debug-mode
+  * exwm-randr-mode
+  * exwm-systemtray-mode
+  * exwm-xim-mode
+  * exwm-xsettings-mode
   * exwm-background-mode
-+ Mark enable functions as obsolete.
+* Mark enable functions as obsolete.
 * Mark exwm-config as obsolete.
 * Mark xinitrc as obsolete.
 * Depend on Compat 29.1
@@ -1202,7 +1202,7 @@ What's new:
 Major fixes:
 
 * exwm-layout-toggle-fullscreen: Work non-interactively.
-+ Restore compatibility with Emacs 27.1
+* Restore compatibility with Emacs 27.1
 
 Thanks to everyone participating bug tracker, both reporting issues and, specially, helping others.
 
