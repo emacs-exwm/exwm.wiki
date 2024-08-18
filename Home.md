@@ -1072,9 +1072,6 @@ when customizing EXWM.
 Please refer to their documentations for more details.
 
 #### List of commands/functions
-* `exwm-config-example`
-* `exwm-config-ido`
-* `exwm-config-misc`
 * `exwm-debug-log-time`
 * `exwm-debug-log-uptime`
 * `exwm-enable`

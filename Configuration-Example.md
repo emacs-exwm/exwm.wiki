@@ -17,12 +17,11 @@ in the configuration of EXWM.
 (setq display-time-default-load-average nil)
 (display-time-mode t)
 
-;; You are strongly encouraged to enable something like `ido-mode' to alter
+;; You are strongly encouraged to enable something like `icomplete-vertical-mode' to alter
 ;; the default behavior of 'C-x b', or you will take great pains to switch
 ;; to or back from a floating frame (remember 'C-x 5 o' if you refuse this
 ;; proposal however).
-;; You may also want to call `exwm-config-ido' later (see below).
-(ido-mode 1)
+(icomplete-vertical-mode 1)
 
 ;; Emacs server is not required to run EXWM but it has some interesting uses
 ;; (see next section).
@@ -36,10 +35,6 @@ in the configuration of EXWM.
 
 ;; Load EXWM.
 (require 'exwm)
-
-;; Fix problems with Ido (if you use it).
-(require 'exwm-config)
-(exwm-config-ido)
 
 ;; Set the initial number of workspaces (they can also be created later).
 (setq exwm-workspace-number 4)
@@ -84,12 +79,12 @@ in the configuration of EXWM.
         ;; Bind "s-&" to launch applications ('M-&' also works if the output
         ;; buffer does not bother you).
         ([?\s-&] . (lambda (command)
-		     (interactive (list (read-shell-command "$ ")))
-		     (start-process-shell-command command nil command)))
+             (interactive (list (read-shell-command "$ ")))
+             (start-process-shell-command command nil command)))
         ;; Bind "s-<f2>" to "slock", a simple X display locker.
         ([s-f2] . (lambda ()
-		    (interactive)
-		    (start-process "" nil "/usr/bin/slock")))))
+            (interactive)
+            (start-process "" nil "/usr/bin/slock")))))
 
 ;; To add a key binding only available in line-mode, simply define it in
 ;; `exwm-mode-map'.  The following example shortens 'C-c q' to 'C-q'.
