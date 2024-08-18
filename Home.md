@@ -81,8 +81,27 @@ that you might find it useful as a starting point.
 
    ```elisp
    (require 'exwm)
-   (require 'exwm-config)
-   (exwm-config-example)
+   ;; Set the initial workspace number.
+   (setq exwm-workspace-number 4)
+   ;; Make class name the buffer name.
+   (add-hook 'exwm-update-class-hook
+     (lambda () (exwm-workspace-rename-buffer exwm-class-name)))
+   ;; Global keybindings.
+   (setq exwm-input-global-keys
+         `(([?\s-r] . exwm-reset) ;; s-r: Reset (to line-mode).
+           ([?\s-w] . exwm-workspace-switch) ;; s-w: Switch workspace.
+           ([?\s-&] . (lambda (cmd) ;; s-&: Launch application.
+                        (interactive (list (read-shell-command "$ ")))
+                        (start-process-shell-command cmd nil cmd)))
+           ;; s-N: Switch to certain workspace.
+           ,@(mapcar (lambda (i)
+                       `(,(kbd (format "s-%d" i)) .
+                         (lambda ()
+                           (interactive)
+                           (exwm-workspace-switch-create ,i))))
+                     (number-sequence 0 9))))
+   ;; Enable EXWM
+   (exwm-enable)
    ```
 
 2. Create `~/.xinitrc`.
@@ -116,9 +135,6 @@ that you might find it useful as a starting point.
    xinit -- vt01
    ```
 
-**Note**: Do not use `(exwm-config-example)` in your `.emacs` when you have a
-customized configuration.
-
 P.S. New users often wonder how to properly launch an application in EXWM.
 The answer is it doesn't matter because EXWM is a serious X window manager and
 knows how to do it correctly.
@@ -132,13 +148,11 @@ conveniently.
 This section discusses some conventions which you should make clear before
 going through the rest of this document.
 
-**Note**: EXWM must be enabled with `(exwm-enable)` (this is already taken care
-of in `(exwm-config-default)`) _before the first Emacs frame is spawned_.
-Thus you should add `(exwm-enable)` to your `.emacs`.
-It's always safe to call `exwm-enable`: EXWM will just complain it's unable to
-start if there is another window manager.
-It is also possible to start EXWM from the Emacs daemon:
-`emacs --daemon -f exwm-enable`.
+**Note**: EXWM must be enabled with `(exwm-enable)` _before the first Emacs
+frame is spawned_. Thus you should add `(exwm-enable)` to your `.emacs`. It's
+always safe to call `exwm-enable`: EXWM will just complain it's unable to start
+if there is another window manager. It is also possible to start EXWM from the
+Emacs daemon: `emacs --daemon -f exwm-enable`.
 
 An *X window* in this document exclusively refers to a top-level X window
 created by an application.
@@ -352,8 +366,7 @@ Generally, the following will work:
   ;; simple system tray
   (exwm-systemtray-mode 1)
 
-  (require 'exwm-config)
-  (exwm-config-example)
+  (exwm-enable)
 
   ;; using xim input
   (exwm-xim-mode 1)
@@ -699,7 +712,7 @@ One can run EXWM on top of a fully fledged desktop environment (e.g. XFCE4).  In
    <kbd>C-c C-d C-m</kbd> to add a mark (^L) for the current log position.
 5. Try reproducing the issue with a minimal configuration:
    ```
-   emacs -Q --eval "(progn (package-initialize) (require 'exwm-config) (exwm-config-default))"
+   emacs -Q --eval "(progn (package-initialize) (exwm-enable))"
    ```
 6. Open an issue with a descriptive title, the *bug* label selected, and the
    following contents:
