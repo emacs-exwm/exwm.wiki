@@ -568,7 +568,7 @@ The RandR support is optional and disabled by default.
 To enable it, add the following code to your `.emacs`:
 
 ```elisp
-(setq exwm-randr-workspace-output-plist '(0 "VGA1"))
+(setq exwm-randr-workspace-monitor-plist '(0 "VGA1"))
 (add-hook 'exwm-randr-screen-change-hook
           (lambda ()
             (start-process-shell-command
@@ -577,7 +577,7 @@ To enable it, add the following code to your `.emacs`:
 ```
 
 The second line actually configures the multiple screens support.
-The variable `exwm-randr-workspace-output-plist` is a property list of the form
+The variable `exwm-randr-workspace-monitor-plist` is a property list of the form
 `(workspace-number-1 output-name-1 workspace-number-2 output-name-2 ...)`.
 You can find a list of output names together with their info by invoking
 `xrandr` utility with no argument.
@@ -607,7 +607,7 @@ screen after disconnection), here is an example that can be added to
          "xrandr" nil nil nil
          "--output" (match-string 1) "--primary" "--auto"
          "--output" default-output "--off")
-        (setq exwm-randr-workspace-output-plist (list 0 (match-string 1)))))))
+        (setq exwm-randr-workspace-monitor-plist (list 0 (match-string 1)))))))
 ```
 
 
