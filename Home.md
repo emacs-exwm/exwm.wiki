@@ -1215,6 +1215,22 @@ functions for browsing and switching to EXWM buffers.
 <!-- ...................................................................... -->
 This is a brief record of major changes made to each release.
 
+#### 0.32
+<!-- ...................................................................... -->
+
+What's new:
+
+* Improve movement of floating windows. Inner window is moved together with the
+  Emacs frame (#73).
+* Disable splitting of floating frames (#76).
+* Drop obsolete exwm-config.el and xinitrc. See https://github.com/emacs-exwm/exwm/commit/423850fe8315acb050afeeaf6594a090571e23da for details.
+
+Major fixes:
+
+* Bugfix: Transfer surrogate minibuffers to the next workspace on delete (#74).
+* Bugfix: Fix on-Notify (#71).
+
+Thanks to everyone participating bug tracker, both reporting issues and, specially, helping others.
 
 #### 0.31
 <!-- ...................................................................... -->
