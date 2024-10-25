@@ -319,6 +319,9 @@ Some of them can be configured to accept synthetic events however.
 For example, you can enable the `allowSendEvents` X resource of `xterm` to
 achieve this.
 
+**Note**: The default bindings may also be set otherwise for
+[Gtk](https://wiki.archlinux.org/title/GTK#Emacs_key_bindings).
+
 Simulation keys defined in `exwm-input-simulation-keys` are shared among all
 applications.
 To make this X window-specific, i.e. buffer-local,
