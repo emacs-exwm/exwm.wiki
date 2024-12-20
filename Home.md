@@ -810,7 +810,7 @@ Elisp libraries just like XELB.
 Indeed, I (@ch11ng) once made some (unpublished) POC code, but there is very
 little I can do with it.
 I turns out it's not possible to implement a Wayland compositor (server) with
-pure Elisp; we have to find a workaround.
+pure Elisp; we have to find a workaround. Someone has written a Wayland server in C and client in Elisp (http://perma-curious.eu/repo-ewx).
 
 #### What about a status bar?
 <!-- ...................................................................... -->
