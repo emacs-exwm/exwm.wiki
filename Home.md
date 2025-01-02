@@ -379,6 +379,9 @@ Generally, the following will work:
 If you have problem, please refer to the issue
 https://github.com/ch11ng/exwm/issues/846
 
+If your Emacs freezes when you turn on `exwm-xim-mode`, please try rebuilding
+Emacs with `--without-xim`.
+
 ## GPG pinentry
 <!-- ...................................................................... -->
 Some people may find problems in using GPG under EXWM, especially the pinentry
