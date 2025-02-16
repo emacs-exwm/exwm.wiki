@@ -1221,6 +1221,27 @@ functions for browsing and switching to EXWM buffers.
 <!-- ...................................................................... -->
 This is a brief record of major changes made to each release.
 
+#### 0.33
+<!-- ...................................................................... -->
+
+New & important changes:
+
+* Disable irrelevant mode-line  elements in EXWM buffers (https://github.com/emacs-exwm/exwm/pull/83)
+* Reduce autoloads (https://github.com/emacs-exwm/exwm/pull/103)
+* Set an `INSIDE_EXWM` environment variable when EXWM is enabled making it possible to detect EXWM from Emacs sub-processes (https://github.com/emacs-exwm/exwm/pull/104).
+* Make the current EXWM workspace the active window when no other X windows are selected (https://github.com/emacs-exwm/exwm/pull/111).
+* New user-configurable keymap: `exwm-workspace-switch-map`. This keymap is active whenever the workspace switcher is active and can be used to change the keys for adding, removing, and switching workspaces.
+
+Major fixes:
+
+* Avoid sometimes selecting killed buffers (https://github.com/emacs-exwm/exwm/pull/87)
+* Avoid sometimes swallowing one key press when aborting minibuffer input (https://github.com/emacs-exwm/exwm/pull/94).
+* Avoid some focus issues by setting `x-no-window-manager` (https://github.com/emacs-exwm/exwm/pull/104)
+* Refresh workspaces when the monitor/workspace mapping (`exwm-randr-workspace-monitor-plist`) changes (https://github.com/emacs-exwm/exwm/pull/110)
+* Work around a bug where the `tab-line`'s height isn't taken into account (https://github.com/emacs-exwm/exwm/pull/115). EXWM windows will no longer cover the `tab-line` (e.g., when using `centaur-tabs`.
+
+Thanks to everyone participating bug tracker, both reporting issues and, specially, helping others.
+
 #### 0.32
 <!-- ...................................................................... -->
 
