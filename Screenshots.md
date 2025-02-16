@@ -2,6 +2,14 @@
 This page contains screenshots for illustrating various features of EXWM.
 You may open the images in new tabs/windows to see them more clearly.
 
+#### Multiple Desktops (tab-bar-mode)
+<!-- ...................................................................... -->
+[[images/tab-bar1.png]]
++ Contents: Qutebrowser, osm-mode, README.md (markdown-mode), exwm.el (emacs-lisp-mode).
+
+[[images/tab-bar2.png]]
++ Contents: Qutebrowser, osm-mode, README.md (markdown-mode), exwm.el (emacs-lisp-mode).
+
 #### Tiling layout
 <!-- ...................................................................... -->
 [[images/tiling.png]]
