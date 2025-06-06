@@ -692,7 +692,9 @@ You can also restart EXWM in place with `exwm-restart`.
 
 ### EXWM on top of a desktop environment
 
-One can run EXWM on top of a fully fledged desktop environment (e.g. XFCE4).  In order to do that, start the desktop environment and then start Emacs, load EXWM, execute `exwm-init` and agree to replacing current window manager.
+One can run EXWM on top of a fully fledged desktop environment (e.g. XFCE4). In
+order to do that, start the desktop environment and then start Emacs, load EXWM,
+execute `exwm-wm-mode` and agree to replacing current window manager.
 
 ## Appendices
 <!-- ...................................................................... -->
@@ -1082,11 +1084,9 @@ Please refer to their documentations for more details.
 * `exwm-debug-log-time`
 * `exwm-debug-log-uptime`
 * `exwm-wm-mode`
-* `exwm-exit`
 * `exwm-floating-hide`
 * `exwm-floating-move`
 * `exwm-floating-toggle-floating`
-* `exwm-init`
 * `exwm-input-grab-keyboard`
 * `exwm-input-release-keyboard`
 * `exwm-input-send-next-key`
