@@ -101,7 +101,7 @@ that you might find it useful as a starting point.
                            (exwm-workspace-switch-create ,i))))
                      (number-sequence 0 9))))
    ;; Enable EXWM
-   (exwm-enable)
+   (exwm-wm-mode)
    ```
 
 2. Create `~/.xinitrc`.
@@ -148,11 +148,12 @@ conveniently.
 This section discusses some conventions which you should make clear before
 going through the rest of this document.
 
-**Note**: EXWM must be enabled with `(exwm-enable)` _before the first Emacs
-frame is spawned_. Thus you should add `(exwm-enable)` to your `.emacs`. It's
-always safe to call `exwm-enable`: EXWM will just complain it's unable to start
-if there is another window manager. It is also possible to start EXWM from the
-Emacs daemon: `emacs --daemon -f exwm-enable`.
+**Note**: EXWM can be enabled or disabled with `(exwm-wm-mode)`, which is an
+interactive global minor mode. It's always safe to call `exwm-wm-mode`: EXWM
+will just complain it's unable to start if there is another window manager. You
+should add `(exwm-wm-mode)` to your `.emacs`. Note that `exwm-wm-mode` will It
+is also possible to start EXWM from the Emacs daemon: `emacs --daemon -f
+exwm-wm-mode`.
 
 An *X window* in this document exclusively refers to a top-level X window
 created by an application.
@@ -251,7 +252,7 @@ If you decide to set `exwm-input-global-keys` directly, here is an example:
 **Note:** customizing `exwm-input-global-keys` may introduce a bit of a quirk or two on GNU-Linux operating system (described below), so one may prefer setting the `exwm-input-prefix-keys` instead to avoid this quirk. However, `exwm-input-prefix-keys` works only in EXWM line-mode and not in EXWM char-mode.
 
 The quirks of `exwm-input-global-keys` one may experience are:
-- customization of `exwm-input-global-keys` should be done before calling `exwm-enable`, any changing to `exwm-input-global-keys` after EXWM has finished instantialization won't take effect.
+- customization of `exwm-input-global-keys` should be done before calling `exwm-wm-mode`, any changing to `exwm-input-global-keys` after EXWM has finished initialization won't take effect.
 - customize `exwm-input-global-keys` may make starting EXWM a bit slower than usual.
 
 ### Local key bindings
@@ -367,12 +368,12 @@ Generally, the following will work:
   (require 'exwm)
 
   ;; simple system tray
-  (exwm-systemtray-mode 1)
+  (exwm-systemtray-mode)
 
-  (exwm-enable)
+  (exwm-wm-mode)
 
   ;; using xim input
-  (exwm-xim-mode 1)
+  (exwm-xim-mode)
   (push ?\C-\\ exwm-input-prefix-keys)   ;; use Ctrl + \ to switch input method
 ```
 
@@ -664,10 +665,10 @@ to launch Emacs when X starts.  Alternatively, if you want to run the daemon:
 ```shell
 exec emacsclient -a "" -c
 ```
-And if you want to leave `(exwm-enable)` out of your config (which does no
+And if you want to leave `(exwm-wm-mode)` out of your config (which does no
 harm anyway):
 ```shell
-emacs --daemon -f exwm-enable
+emacs --daemon -f exwm-wm-mode
 exec emacsclient -c
 ```
 
@@ -718,7 +719,7 @@ One can run EXWM on top of a fully fledged desktop environment (e.g. XFCE4).  In
    <kbd>C-c C-d C-m</kbd> to add a mark (^L) for the current log position.
 5. Try reproducing the issue with a minimal configuration:
    ```
-   emacs -Q --eval "(progn (package-initialize) (exwm-enable))"
+   emacs -Q --eval "(progn (package-initialize) (exwm-wm-mode))"
    ```
 6. Open an issue with a descriptive title, the *bug* label selected, and the
    following contents:
@@ -883,19 +884,6 @@ The autohide echo area can not be activated in certain circumstances:
 Note you can always use `exwm-workspace-attach-minibuffer` and
 `exwm-workspace-detach-minibuffer` to temporarily pin the echo area
 (and also the minibuffer).
-
-#### An issue with `ido-mode`
-<!-- ...................................................................... -->
-When switching to a buffer (not in `exwm-mode`) currently displayed on another
-workspace (frame), `ido-mode` would raise that workspace instead of displaying
-the buffer in the selected Emacs window.
-This is probably an unwanted behavior and can be disabled by adding
-
-```elisp
-(exwm-enable-ido-workaround)
-```
-
-to your `.emacs`.
 
 
 #### An issue with `ediff`
@@ -1093,7 +1081,7 @@ Please refer to their documentations for more details.
 #### List of commands/functions
 * `exwm-debug-log-time`
 * `exwm-debug-log-uptime`
-* `exwm-enable`
+* `exwm-wm-mode`
 * `exwm-exit`
 * `exwm-floating-hide`
 * `exwm-floating-move`

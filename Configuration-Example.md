@@ -123,7 +123,7 @@ in the configuration of EXWM.
 
 ;; Do not forget to enable EXWM. It will start by itself when things are
 ;; ready.  You can put it _anywhere_ in your configuration.
-(exwm-enable)
+(exwm-wm-mode)
 ```
 
 ## Configuration of X init script

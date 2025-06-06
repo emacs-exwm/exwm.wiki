@@ -49,7 +49,7 @@ The following instructions assume a `bash` shell.
    ```bash
    $ mkdir "$HOME/.xinitrc.d"
    $ cat <<EOF >"$HOME/.xinitrc.d/99-exwm.sh"
-   exec /opt/emacs-x11/bin/emacs --eval "(add-hook 'after-init-hook #'exwm-enable)"
+   exec /opt/emacs-x11/bin/emacs --eval "(add-hook 'after-init-hook #'exwm-wm-mode)"
    EOF
    $ chmod +x "$HOME/.xinitrc.d/99-exwm.sh"
    ```
