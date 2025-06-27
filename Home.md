@@ -1209,6 +1209,25 @@ functions for browsing and switching to EXWM buffers.
 <!-- ...................................................................... -->
 This is a brief record of major changes made to each release.
 
+#### 0.34
+<!-- ...................................................................... -->
+
+New & important changes:
+
+* New global minor mode `exwm-wm-mode` which replaces the obsolete
+  `exwm-enable`.
+* New variable `exwm-systemtray-width` which holds the computed width of the
+  systemtray.
+* User option `exwm-systemtray-background-color` supports arbitrary face
+  symbols.
+* New user option `exwm-systemtray-position`.
+
+Major fixes:
+
+* Do not exit active minibuffer when unmanaging windows.
+
+Thanks to everyone participating bug tracker, both reporting issues and, specially, helping others.
+
 #### 0.33
 <!-- ...................................................................... -->
 
