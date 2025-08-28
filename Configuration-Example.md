@@ -121,8 +121,8 @@ in the configuration of EXWM.
 ;; uncommenting the following line.
 ;(setq exwm-workspace-minibuffer-position 'bottom)
 
-;; Do not forget to enable EXWM. It will start by itself when things are
-;; ready.  You can put it _anywhere_ in your configuration.
+;; Do not forget to enable EXWM after configuring all hooks and variables. 
+;; EXWM will start when the Emacs frame is ready.
 (exwm-wm-mode)
 ```
 
