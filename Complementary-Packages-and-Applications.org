@@ -27,7 +27,7 @@ Built in, see more here: [[https://www.emacswiki.org/emacs/AnsiTerm]]
 
 A status bar that displays the status from any [[https://i3wm.org/docs/i3bar-protocol.html][i3bar-compatible]] program in the Emacs tab-bar.
 
-[[https://github.com/user-attachments/assets/ff3eec98-752a-479d-b48d-27457776c048]]
+[[https://github.com/Stebalien/i3bar.el/raw/master/screenshot-slim.png]]
 
 ** Other bars
 Note that not all bars are tested for compatibility.
