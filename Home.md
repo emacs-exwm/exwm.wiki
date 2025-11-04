@@ -641,6 +641,10 @@ It's disabled by default and can be enabled with the following lines:
 
 Call `(exwm-manage-get-id)` in the X buffer, or `(exwm-manage-get-id ID)` with the window's ID.
 
+### Getting a Window's Icon
+
+You can get an X window's icon (as an image descriptor) by calling `(exwm-icon)` in the target EXWM buffer, or `(exwm-icon ID)` with the appropriate X window's ID.
+
 ## One last thing
 <!-- ...................................................................... -->
 EXWM cannot make an X window manager by itself; you must tell X to do it.
