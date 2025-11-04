@@ -636,21 +636,10 @@ It's disabled by default and can be enabled with the following lines:
 **Note**: The system tray is displayed on active workspace only.
 
 ## Query EXWM for window information
-### Getting process ID of an EXWM buffer
 
-Try
+### Getting the PID (process ID) of an EXWM buffer
 
-```
-(let* ((buf (or buffer-or-name (current-buffer)))
-       (id (exwm--buffer->id (get-buffer buf)))) ; ID of X window being displayed
-     (if id
-          (slot-value (xcb:+request-unchecked+reply
-                           exwm--connection
-                           (make-instance 'xcb:ewmh:get-_NET_WM_PID :window id))
-                       'value)
-        (user-error "Target buffer %S is not an X window managed by EXWM!"
-                    buf)))
-```
+Call `(exwm-manage-get-id)` in the X buffer, or `(exwm-manage-get-id ID)` with the window's ID.
 
 ## One last thing
 <!-- ...................................................................... -->
