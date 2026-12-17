@@ -565,6 +565,13 @@ For example, if `exwm-workspace-minibuffer-position` is set to `'bottom`, then
 there shouldn't be any dock/panel at the bottom of the screen if you want to
 attach the autohide minibuffer & echo area.
 
+**Note**: When `exwm-workspace-minibuffer-position` is set to `'bottom` or
+`'top`, if you experience brief input delays when the minibuffer or echo area
+appears/resizes (e.g., during `C-s` / `C-r` isearch), set
+`(setq x-wait-for-event-timeout nil)`. By default, Emacs waits up to 0.1s for
+an X11 confirmation event from the window manager which stalls in EXWM since
+Emacs itself is the window manager.
+
 ### Emacs Frame & Workspaces
 
 EXWM creates a new workspace for every new Emacs Frame. Otherwise, [Emacs will hang](https://github.com/ch11ng/exwm/issues/560#issuecomment-478331677).
